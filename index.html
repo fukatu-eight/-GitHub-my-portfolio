@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - FUKATSU</title> 
+    <!-- スタイルの読み込み -->
+    <link rel="stylesheet" href="style.css">
+    <!-- SNSアイコン（Font Awesome）を表示するための設定 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <header class="header">
+        <!--左側のロゴ画像-->
+        <a href="index.html" class="header-logo">
+            <img src="img/top.3.png" alt="Logo" class="header-logo-img">
+        </a>
+        <!-- 右側のハンバーガーボタン -->
+        <button class="menu-toggle js-hamburger" aria-label="メニューを開く">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button> 
+        <!-- ナビゲーション -->
+        <nav class="nav-drawer" id="navDrawer">
+             <ul>
+                <li><a href="index.html">作品一覧</a></li>
+                <li><a href="about.html">プロフィール</a></li>
+                <li><a href="contact.html">お問い合わせ</a></li>
+            </ul>
+        </nav>
+    </header>      
+
+    <!-- キービジュアルエリア -->
+    <section class="main-visual">
+        <!-- 背景で自動再生・ループする動画 -->
+        <video src="video/top.video.1.mp4" autoplay loop muted playsinline></video>      
+        <!-- 動画の上に重なる文字とボタン -->
+        <div class="visual-content">
+            <h2>Your Name portfolio</h2>
+            <a href="gallery.html" class="ghost-btn">view Works</a>
+        </div>
+    </section>
+
+    <!-- 自己紹介概要エリア -->
+    <section id="about" class="about-overview">
+        <div class="about-container">
+            <!-- 丸い写真の枠 -->
+            <div class="about-image">
+                <img src="img/top.7.png" alt="プロフィール写真">
+            </div>
+            <!-- 自己紹介テキスト -->
+            <div class="about-text">
+                <h2>ABOUT</h2>
+                <p>深津/FUKATSU</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- フッターエリア -->
+    <footer>
+        <i class="fab fa-instagram"></i><br>
+        <i class="fab fa-youtube"></i><br>
+        <i class="fab fa-x-twitter"></i><br>
+        <p>&copy; 2026 FUKATSU ALL Rights Reserved.</p>
+    </footer>
+
+    <!-- 上に戻るボタン -->
+    <a href="#" class="scroll-to-top">↑</a>
+    
+    <!-- スクリプトの読み込み -->
+    <script src="script.js"></script>
+</body>
+</html>

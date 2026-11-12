@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Portfolio</title> 
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <header class="header">
+        <a href="index.html" class="logo" style="text-decoration: none; color: inherit;">Your name pencil</a>
+        <button class="menu-toggle js-hamburger" aria-label="メニューを開く">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button> 
+        <nav class="nav-drawer" id="navDrawer">
+             <ul>
+                <li><a href="index.html">作品一覧 (HOME)</a></li>
+                <li><a href="gallery.html">ギャラリー</a></li>
+                <li><a href="about.html">プロフィール</a></li>
+                <li><a href="contact.html">お問い合わせ</a></li>
+            </ul>
+        </nav>
+    </header>      
+
+    <main class="main-content" style="padding: 100px 20px; text-align: center;">
+        <h2 style="font-size: 2rem; margin-bottom: 20px;">GALLERY</h2>
+        <p style="margin-bottom: 40px;">作品一覧ページです</p>
+        
+        <!-- 画像ギャラリーのサンプルグリッド -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; max-width: 1000px; margin: 0 auto;">
+            <img src="img/Keyvisual.png" alt="Gallery 1" style="width: 100%; border-radius: 8px;">
+            <img src="img/top6.png" alt="Gallery 2" style="width: 100%; border-radius: 8px;">
+            <img src="img/top7.png" alt="Gallery 3" style="width: 100%; border-radius: 8px;">
+        </div>
+    </main>
+
+    <footer>
+        <i class="fab fa-instagram"></i><br>
+        <i class="fab fa-youtube"></i><br>
+        <i class="fab fa-x-twitter"></i><br>
+        <p>&copy; 2026 FUKATSU ALL Rights Reserved.</p>
+    </footer>
+
+    <!-- トップページ（HOME）へ戻るボタン -->
+    <a href="index.html" class="scroll-to-top" title="ホームへ戻る">🏠</a>
+    
+    <script src="script.js"></script>
+</body>
+</html>

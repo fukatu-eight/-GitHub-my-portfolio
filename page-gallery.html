@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Gallery</title>
+    <link rel="stylesheet" href="page-style.css">
+</head>
+<body>
+    <header class="header">
+        <a href="page-index.html" class="header-logo">
+            <img src="img/top.3.png" alt="Logo" class="header-logo-img">
+        </a>
+
+        <!-- PC用横並びナビゲーション（PC時のみ表示） -->
+        <nav class="pc-nav">
+            <ul class="pc-nav-list">
+                <li><a href="page-index.html">HOME</a></li>
+                <li><a href="page-gallery.html">GALLERY</a></li>
+                <li><a href="page-about.html">ABOUT</a></li>
+                <li><a href="page-contact.html">CONTACT</a></li>
+                <li><a href="page-tech.html">TECH</a></li>
+            </ul>
+        </nav>
+
+        <!-- スマホ用ハンバーガーボタン（スマホ時のみ表示） -->
+        <button class="menu-btn js-hamburger" id="menuBtn" aria-label="メニューを開閉">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <!-- スマホ用ドロワーナビゲーション -->
+    <nav class="nav-drawer" id="navDrawer">
+        <ul class="nav-list">
+            <li><a href="page-index.html">HOME (TOP)</a></li>
+            <li><a href="page-gallery.html">GALLERY</a></li>
+            <li><a href="page-about.html">ABOUT</a></li>
+            <li><a href="page-contact.html">CONTACT</a></li>
+            <li><a href="page-tech.html">TECH REPORT</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <h2 class="section-title">GALLERY COLLECTION</h2>
+        <!-- スマホ時3行2列(6枚) / PC時3行3列(9枚)に対応 -->
+        <div class="gallery-grid-page">
+            <img src="img/top.21.png" alt="Gallery 1" loading="lazy">
+            <img src="img/top.4.png" alt="Gallery 2" loading="lazy">
+            <img src="img/top.20.png" alt="Gallery 3" loading="lazy">
+            <img src="img/top.27.png" alt="Gallery 4" loading="lazy">
+            <img src="img/top.23.jpg" alt="Gallery 5" loading="lazy">
+            <img src="img/top.30.png" alt="Gallery 6" loading="lazy">
+            <img src="img/top.24.png" alt="Gallery 7" loading="lazy">
+            <img src="img/top5.png"   alt="Gallery 8" loading="lazy">
+            <img src="img/top.25.png" alt="Gallery 9" loading="lazy">
+        </div>
+    </main>
+
+    <script src="page-script.js"></script>
+</body>
+</html>

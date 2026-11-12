@@ -1,0 +1,765 @@
+/* ==========================================
+   共通リセット & 基本設定 (ダークモード)
+   ========================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #111;
+    color: #e0e0e0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+/* ==========================================
+   ヘッダー ＆ PC/スマホ切り替えナビゲーション
+   ========================================== */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background-color: rgba(17, 17, 17, 0.95);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    z-index: 1000;
+    border-bottom: 1px solid #222;
+}
+
+.header-logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.header-logo-img {
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* --- PC用横並びナビゲーション（初期設定：PC時は表示） --- */
+.pc-nav {
+    display: block;
+}
+
+.pc-nav-list {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+}
+
+.pc-nav-list li a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    transition: color 0.2s ease;
+}
+
+.pc-nav-list li a:hover {
+    color: #88c0d0;
+}
+
+/* --- スマホ用ハンバーガーボタン（初期設定：PC時は非表示） --- */
+.menu-btn {
+    display: none; /* PC時は隠す */
+    position: relative;
+    z-index: 1002;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    width: 35px;
+    height: 24px;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0;
+}
+
+.menu-btn span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: #fff;
+    border-radius: 1px;
+    transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+    transform-origin: center;
+}
+
+.menu-btn.active span:nth-child(1) {
+    transform: translateY(10.5px) rotate(45deg);
+}
+
+.menu-btn.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-btn.active span:nth-child(3) {
+    transform: translateY(-10.5px) rotate(-45deg);
+}
+
+/* --- スマホ用ドロワーナビゲーション --- */
+.nav-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 70%;
+    height: 100vh;
+    background-color: #1a1a1a;
+    z-index: 1001;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2rem;
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.8);
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.nav-drawer.open {
+    transform: translateX(0);
+}
+
+.nav-drawer .nav-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-drawer .nav-list li a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    transition: color 0.2s ease;
+}
+
+.nav-drawer .nav-list li a:hover {
+    color: #888;
+}
+
+/* ==========================================
+   メインコンテンツ共通レイアウト
+   ========================================== */
+.main-content {
+    padding-top: 90px;
+    max-width: 900px;
+    margin: 0 auto;
+    padding-bottom: 60px;
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+.section-title {
+    font-size: 1.1rem;
+    color: #fff;
+    margin-bottom: 16px;
+    letter-spacing: 2px;
+    border-left: 3px solid #fff;
+    padding-left: 8px;
+}
+
+/* ==========================================
+   1枚目 (index.html) 専用スタイル
+   ========================================== */
+.hero-video-container {
+    width: 100%;
+    margin-bottom: 30px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.hero-video {
+    width: 100%;
+    height: auto;
+    max-height: 50vh;
+    object-fit: cover;
+    display: block;
+}
+
+.index-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.index-grid img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+@media (min-width: 768px) {
+    .index-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .index-grid img {
+        height: 180px;
+    }
+}
+
+/* ==========================================
+   2枚目 (gallery.html) 専用スタイル
+   ========================================== */
+.gallery-grid-page {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.gallery-grid-page img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+@media (min-width: 768px) {
+    .gallery-grid-page {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .gallery-grid-page img {
+        height: 200px;
+    }
+}
+
+/* ==========================================
+   3枚目 (about.html) 専用スタイル
+   ========================================== */
+.about-hero-video {
+    width: 100%;
+    height: 35vh;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.about-row-media {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.about-circle-img {
+    width: 35vw;
+    height: 35vw;
+    max-width: 150px;
+    max-height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff;
+}
+
+.about-square-img {
+    width: calc(50% - 7.5px);
+    height: 140px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.about-bottom-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+@media (min-width: 768px) {
+    .about-row-media {
+        align-items: center;
+    }
+    .about-circle-img {
+        width: 120px;
+        height: 120px;
+    }
+    .about-square-img {
+        width: 180px;
+        height: 120px;
+    }
+    .about-bottom-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* ==========================================
+   4枚目 (contact.html) ＆ フッターアイコン
+   ========================================== */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background: #1a1a1a;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    background: #262626;
+    border: 1px solid #333;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 0.95rem;
+}
+
+.contact-form button {
+    background: #fff;
+    color: #111;
+    padding: 12px;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.contact-form button:hover {
+    background: #ccc;
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 30px;
+    padding: 20px 0;
+}
+
+.social-icons a {
+    color: #aaa;
+    font-size: 1.1rem;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.social-icons a:hover {
+    color: #fff;
+}
+
+/* ==========================================
+   ボタン・ジャーナル共通スタイル
+   ========================================== */
+.tech-button-wrapper {
+    text-align: center;
+    margin: 40px 0;
+    max-width: 100%;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.view-more-container {
+    text-align: center;
+    margin: 50px 0;
+}
+
+.view-more-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 14px 40px;
+    border: 1px solid #333333;
+    border-radius: 50px;
+    color: #333333;
+    text-decoration: none;
+    font-size: 1.1rem;
+    background-color: #ffffff;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05), inset 0 1px 2px rgba(255, 255, 255, 0.8);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.view-more-btn .arrow-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background-color: #88c0d0;
+    color: #ffffff;
+    border-radius: 50%;
+    font-size: 0.9rem;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.view-more-btn:hover {
+    background-color: rgba(136, 192, 208, 0.12);
+    border-color: #88c0d0;
+    box-shadow: 0 6px 20px rgba(136, 192, 208, 0.25), inset 0 1px 3px rgba(255, 255, 255, 0.9);
+    transform: translateY(-2px);
+}
+
+.view-more-btn:hover .arrow-icon {
+    transform: translateX(8px);
+    background-color: #5e81ac;
+}
+
+.view-more-btn:active {
+    transform: translateY(2px);
+    box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.15), 0 1px 3px rgba(0, 0, 0, 0.1);
+    background-color: rgba(136, 192, 208, 0.2);
+    border-color: #5e81ac;
+}
+
+/* OUR JOURNAL セクション */
+.journal-section {
+    background-color: #637d65;
+    padding: 60px 20px;
+    color: #ffffff;
+    margin-top: 60px;
+    width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.journal-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.journal-header h2 {
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-family: serif;
+    letter-spacing: 2px;
+    line-height: 1.2;
+    margin: 0;
+    padding-right: 20px;
+    border-right: 1px solid rgba(255, 255, 255, 0.4);
+    white-space: nowrap;
+}
+
+.journal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    flex: 1;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.journal-card {
+    text-decoration: none;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease;
+    min-width: 0;
+}
+
+.journal-card:hover {
+    transform: translateY(-4px);
+}
+
+.card-img-wrapper {
+    width: 100%;
+    height: 220px;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: #ffffff;
+    box-sizing: border-box;
+}
+
+.card-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-date {
+    display: block;
+    margin-top: 8px;
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+/* 中の動画コンテナ */
+.small-video-container {
+    width: 100%;
+    max-width: 800px;
+    margin: 30px auto;
+    border-radius: 12px;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.small-video-container video {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+/* ==========================================================
+   【スマホ専用】レスポンシブメディアクエリ (max-width: 768px)
+   ========================================================== */
+@media screen and (max-width: 768px) {
+    /* 1. スマホ時はPC用ナビを消し、ハンバーガーボタンを表示する */
+    .pc-nav {
+        display: none !important;
+    }
+
+    .menu-btn {
+        display: flex !important;
+        width: 38px !important;
+        height: 28px !important;
+        padding: 4px !important;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+        box-sizing: border-box;
+        height: 100vh;
+        overflow-y: auto;
+    }
+
+    /* ヘッダー高さ調整 */
+    .header {
+        height: 12vh !important;
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 15px;
+    }
+
+    .main-content {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        margin: 0 auto;
+        padding-top: 12vh;
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+        max-width: 450px !important;
+    }
+
+    /* 上の動画 */
+    .hero-video-container {
+        width: 100% !important;
+        height: 8vh !important;
+        max-height: 100px !important;
+        overflow: hidden !important;
+        box-sizing: border-box !important;
+        margin-bottom: 4px !important;
+    }
+
+    .hero-video {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+    }
+
+    /* 中の動画 */
+    .small-video-container {
+        width: 100% !important;
+        height: 10vh !important;
+        max-height: 100px !important;
+        overflow: hidden !important;
+        margin: 0 0 4px 0 !important;
+    }
+
+    .small-video-container video {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+    }
+
+    /* 画像グリッド */
+    .index-grid {
+        height: 10vh !important;
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px;
+        box-sizing: border-box;
+        padding: 0 5px;
+        margin-bottom: 5px !important;
+    }
+
+    .index-grid img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 4px;
+    }
+
+    /* OUR JOURNAL セクション */
+    .journal-section {
+        height: 20vh !important;
+        overflow: hidden;
+        box-sizing: border-box;
+        padding: 2px 10px !important;
+        margin-top: 0 !important;
+        margin-bottom: 5px !important;
+        width: 100% !important;
+    }
+
+    .journal-inner {
+        height: 100% !important;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .journal-header h2 {
+        font-size: 0.8rem !important;
+        line-height: 1.0;
+        border-right: 1px solid rgba(255, 255, 255, 0.4);
+        padding-right: 8px;
+    }
+
+    .journal-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px;
+        height: 100%;
+        align-items: center;
+    }
+
+    .card-img-wrapper {
+        height: 100% !important;
+        max-height: 35px;
+        border-radius: 3px;
+    }
+
+    .card-date {
+        display: none;
+    }
+
+    /* ボタン・ラッパー */
+    .tech-button-wrapper {
+        height: auto !important;
+        min-height: auto !important;
+        margin: 8px 0 !important;
+        padding: 0 10px !important;
+    }
+
+    .view-more-container {
+        height: auto !important;
+        min-height: auto !important;
+        margin: 8px 0 !important;
+    }
+
+    .modern-btn,
+    .view-more-btn {
+        padding: 6px 16px !important;
+        font-size: 0.75rem !important;
+    }
+
+    /* contact.html のSNSボタンを縦並びにする設定 */
+    .social-icons {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 12px !important;
+        margin-top: 20px !important;
+        padding: 10px 0 !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    .social-icons a.contact-btn,
+    .social-icons a {
+        width: 85% !important;
+        max-width: 280px !important;
+        text-align: center !important;
+        font-size: 0.95rem !important;
+        padding: 12px 16px !important;
+        background-color: #262626 !important;
+        color: #ffffff !important;
+        border: 1px solid #333333 !important;
+        border-radius: 8px !important;
+        text-decoration: none !important;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.3) !important;
+        transition: background-color 0.2s ease !important;
+    }
+
+    .social-icons a.contact-btn:hover {
+        background-color: #383838 !important;
+    }
+}
+
+/* tech-index.php 専用の背景・文字色調整 */
+.tech-page-wrapper {
+    background-color: #f8fafc;
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+/* ==========================================
+   Contact Form 7 送信ボタン（ほぼ四角・わずかな角丸・青黒く透けて光る）
+   ========================================== */
+.wpcf7 input[type="submit"] {
+    display: block !important;
+    width: 100% !important;
+    max-width: 280px !important;
+    margin: 20px auto 0 !important; /* 中央寄せ */
+    padding: 14px 32px !important;
+    
+    /* 下地の黒が透ける半透明の青黒い背景 */
+    background: rgba(17, 24, 39, 0.75) !important;
+    color: #88c0d0 !important;
+    border: 1px solid #88c0d0 !important;
+    
+    /* 0.5mm程度のわずかな角丸（約2px〜3px）を設定してほぼ四角形に */
+    border-radius: 3px !important; 
+    
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 1.5px !important;
+    text-align: center !important;
+    cursor: pointer !important;
+
+    /* 青黒く光るシャドウとインナー発光 */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.8), 
+                0 0 15px rgba(136, 192, 208, 0.3), 
+                inset 0 0 10px rgba(136, 192, 208, 0.2) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* 送信ボタン ホバー時（マウスを乗せたとき） */
+.wpcf7 input[type="submit"]:hover {
+    background: rgba(136, 192, 208, 0.25) !important;
+    color: #ffffff !important;
+    border-color: #88c0d0 !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 25px rgba(136, 192, 208, 0.6), 
+                0 0 20px rgba(136, 192, 208, 0.5) !important;
+}
+
+/* 送信ボタン クリック時（押した瞬間） */
+.wpcf7 input[type="submit"]:active {
+    transform: translateY(1px) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.8), 
+                inset 0 2px 4px rgba(0, 0, 0, 0.4) !important;
+}
